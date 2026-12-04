@@ -6,7 +6,7 @@ import httpx
 import pytest
 import pydantic
 
-from cognix_agent_sdk import CognixAPI, BaseModel, AsyncCognixAPI
+from cognix_agent_sdk import BaseModel, CognixAPI, AsyncCognixAPI
 from cognix_agent_sdk._response import (
     APIResponse,
     BaseAPIResponse,

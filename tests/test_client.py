@@ -23,7 +23,7 @@ from cognix_agent_sdk import CognixAPI, AsyncCognixAPI, APIResponseValidationErr
 from cognix_agent_sdk._types import Omit
 from cognix_agent_sdk._utils import asyncify
 from cognix_agent_sdk._models import BaseModel, FinalRequestOptions
-from cognix_agent_sdk._exceptions import CognixAPIError, APIStatusError, APITimeoutError, APIResponseValidationError
+from cognix_agent_sdk._exceptions import APIStatusError, CognixAPIError, APITimeoutError, APIResponseValidationError
 from cognix_agent_sdk._base_client import (
     DEFAULT_TIMEOUT,
     HTTPX_DEFAULT_TIMEOUT,
