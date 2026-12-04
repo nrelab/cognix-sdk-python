@@ -1,0 +1,90 @@
+# File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+
+from __future__ import annotations
+
+from typing import Dict
+from typing_extensions import Literal, TypedDict
+
+from .mcp_server_config_param import McpServerConfigParam
+
+__all__ = ["AmbientAgentConfigParam", "Harness"]
+
+
+class Harness(TypedDict, total=False):
+    """
+    Specifies which execution harness to use for the agent run.
+    Default (nil/empty) uses Cognix's built-in harness.
+    """
+
+    auth_secret_name: str
+    """Name of a managed secret to use as the authentication credential for the
+    harness.
+
+    The secret must exist within the caller's personal or team scope. The
+    environment variable injected into the agent is determined by the secret type
+    (e.g. ANTHROPIC_API_KEY for anthropic_api_key secrets).
+    """
+
+    type: Literal["cognix", "claude"]
+    """The harness type identifier.
+
+    - cognix: Cognix's built-in harness (default)
+    - claude: Claude Code harness
+    """
+
+
+class AmbientAgentConfigParam(TypedDict, total=False):
+    """Configuration for a cloud agent run"""
+
+    base_prompt: str
+    """Custom base prompt for the agent"""
+
+    computer_use_enabled: bool
+    """
+    Controls whether computer use is enabled for this agent. If not set, defaults to
+    false.
+    """
+
+    environment_id: str
+    """UID of the environment to run the agent in"""
+
+    harness: Harness
+    """
+    Specifies which execution harness to use for the agent run. Default (nil/empty)
+    uses Cognix's built-in harness.
+    """
+
+    idle_timeout_minutes: int
+    """
+    Number of minutes to keep the agent environment alive after task completion. If
+    not set, defaults to 10 minutes. Maximum allowed value is min(60,
+    floor(max_instance_runtime_seconds / 60) for your billing tier).
+    """
+
+    mcp_servers: Dict[str, McpServerConfigParam]
+    """Map of MCP server configurations by name"""
+
+    model_id: str
+    """LLM model to use (uses team default if not specified)"""
+
+    name: str
+    """
+    Human-readable label for grouping, filtering, and traceability. Automatically
+    set to the skill name when running a skill-based agent. Set this explicitly to
+    categorize runs by intent (e.g., "nightly-dependency-check") so you can filter
+    and track them via the name query parameter on GET /agent/runs.
+    """
+
+    skill_spec: str
+    """
+    Skill specification identifying which agent skill to use. Format:
+    "{owner}/{repo}:{skill_path}" Example:
+    "nrelab/cognix-server:.claude/skills/deploy/SKILL.md" Use the list agents
+    endpoint to discover available skills.
+    """
+
+    worker_host: str
+    """
+    Self-hosted worker ID that should execute this task. If not specified or set to
+    "cognix", the task runs on Cognix-hosted workers.
+    """

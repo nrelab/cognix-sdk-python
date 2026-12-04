@@ -1,0 +1,82 @@
+# Agent
+
+Types:
+
+```python
+from cognix_agent_sdk.types import (
+    AgentSkill,
+    AmbientAgentConfig,
+    AwsProviderConfig,
+    CloudEnvironmentConfig,
+    Error,
+    ErrorCode,
+    GcpProviderConfig,
+    McpServerConfig,
+    Scope,
+    UserProfile,
+    AgentListResponse,
+    AgentGetArtifactResponse,
+    AgentRunResponse,
+)
+```
+
+Methods:
+
+- <code title="get /agent">client.agent.<a href="./src/cognix_agent_sdk/resources/agent/agent.py">list</a>(\*\*<a href="src/cognix_agent_sdk/types/agent_list_params.py">params</a>) -> <a href="./src/cognix_agent_sdk/types/agent_list_response.py">AgentListResponse</a></code>
+- <code title="get /agent/artifacts/{artifactUid}">client.agent.<a href="./src/cognix_agent_sdk/resources/agent/agent.py">get_artifact</a>(artifact_uid) -> <a href="./src/cognix_agent_sdk/types/agent_get_artifact_response.py">AgentGetArtifactResponse</a></code>
+- <code title="post /agent/runs">client.agent.<a href="./src/cognix_agent_sdk/resources/agent/agent.py">run</a>(\*\*<a href="src/cognix_agent_sdk/types/agent_run_params.py">params</a>) -> <a href="./src/cognix_agent_sdk/types/agent_run_response.py">AgentRunResponse</a></code>
+
+## Runs
+
+Types:
+
+```python
+from cognix_agent_sdk.types.agent import (
+    ArtifactItem,
+    RunItem,
+    RunSourceType,
+    RunState,
+    RunCancelResponse,
+)
+```
+
+Methods:
+
+- <code title="get /agent/runs/{runId}">client.agent.runs.<a href="./src/cognix_agent_sdk/resources/agent/runs.py">retrieve</a>(run_id) -> <a href="./src/cognix_agent_sdk/types/agent/run_item.py">RunItem</a></code>
+- <code title="get /agent/runs">client.agent.runs.<a href="./src/cognix_agent_sdk/resources/agent/runs.py">list</a>(\*\*<a href="src/cognix_agent_sdk/types/agent/run_list_params.py">params</a>) -> <a href="./src/cognix_agent_sdk/types/agent/run_item.py">SyncRunsCursorPage[RunItem]</a></code>
+- <code title="post /agent/runs/{runId}/cancel">client.agent.runs.<a href="./src/cognix_agent_sdk/resources/agent/runs.py">cancel</a>(run_id) -> str</code>
+
+## Schedules
+
+Types:
+
+```python
+from cognix_agent_sdk.types.agent import (
+    ScheduledAgentHistoryItem,
+    ScheduledAgentItem,
+    ScheduleListResponse,
+    ScheduleDeleteResponse,
+)
+```
+
+Methods:
+
+- <code title="post /agent/schedules">client.agent.schedules.<a href="./src/cognix_agent_sdk/resources/agent/schedules.py">create</a>(\*\*<a href="src/cognix_agent_sdk/types/agent/schedule_create_params.py">params</a>) -> <a href="./src/cognix_agent_sdk/types/agent/scheduled_agent_item.py">ScheduledAgentItem</a></code>
+- <code title="get /agent/schedules/{scheduleId}">client.agent.schedules.<a href="./src/cognix_agent_sdk/resources/agent/schedules.py">retrieve</a>(schedule_id) -> <a href="./src/cognix_agent_sdk/types/agent/scheduled_agent_item.py">ScheduledAgentItem</a></code>
+- <code title="put /agent/schedules/{scheduleId}">client.agent.schedules.<a href="./src/cognix_agent_sdk/resources/agent/schedules.py">update</a>(schedule_id, \*\*<a href="src/cognix_agent_sdk/types/agent/schedule_update_params.py">params</a>) -> <a href="./src/cognix_agent_sdk/types/agent/scheduled_agent_item.py">ScheduledAgentItem</a></code>
+- <code title="get /agent/schedules">client.agent.schedules.<a href="./src/cognix_agent_sdk/resources/agent/schedules.py">list</a>() -> <a href="./src/cognix_agent_sdk/types/agent/schedule_list_response.py">ScheduleListResponse</a></code>
+- <code title="delete /agent/schedules/{scheduleId}">client.agent.schedules.<a href="./src/cognix_agent_sdk/resources/agent/schedules.py">delete</a>(schedule_id) -> <a href="./src/cognix_agent_sdk/types/agent/schedule_delete_response.py">ScheduleDeleteResponse</a></code>
+- <code title="post /agent/schedules/{scheduleId}/pause">client.agent.schedules.<a href="./src/cognix_agent_sdk/resources/agent/schedules.py">pause</a>(schedule_id) -> <a href="./src/cognix_agent_sdk/types/agent/scheduled_agent_item.py">ScheduledAgentItem</a></code>
+- <code title="post /agent/schedules/{scheduleId}/resume">client.agent.schedules.<a href="./src/cognix_agent_sdk/resources/agent/schedules.py">resume</a>(schedule_id) -> <a href="./src/cognix_agent_sdk/types/agent/scheduled_agent_item.py">ScheduledAgentItem</a></code>
+
+## Sessions
+
+Types:
+
+```python
+from cognix_agent_sdk.types.agent import SessionCheckRedirectResponse
+```
+
+Methods:
+
+- <code title="get /agent/sessions/{sessionUuid}/redirect">client.agent.sessions.<a href="./src/cognix_agent_sdk/resources/agent/sessions.py">check_redirect</a>(session_uuid) -> <a href="./src/cognix_agent_sdk/types/agent/session_check_redirect_response.py">SessionCheckRedirectResponse</a></code>
